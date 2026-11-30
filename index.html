@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UniPlan 🎓 | Organizador Académico Universitario</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=6.0" />
 </head>
 <body>
-  <!-- PANTALLA DE ACCESO / REGISTRO DE CUENTA -->
-<section id="auth-screen" class="auth-wrapper">
+
+  <!-- ==================== 1. PANTALLA DE ACCESO / REGISTRO ==================== -->
+  <section id="auth-screen" class="auth-wrapper">
     <div class="auth-card">
       <div class="auth-brand">
         <div class="brand-badge">🎓</div>
@@ -20,45 +18,41 @@
       </div>
 
       <div class="auth-tabs" role="tablist">
-        <button type="button" id="tab-login" class="auth-tab active">
-          Iniciar Sesión
-        </button>
-        <button type="button" id="tab-register" class="auth-tab">
-          Crear Cuenta
-        </button>
+        <button type="button" id="tab-login" class="auth-tab active">Iniciar Sesión</button>
+        <button type="button" id="tab-register" class="auth-tab">Crear Cuenta</button>
       </div>
 
-      <form id="auth-form" action="javascript:void(0);" novalidate>
+      <div id="auth-form-box">
         <div id="grupo-nombre" class="form-group hidden">
-          <label for="auth-nombre">Nombre Completo</label>
+          <label for="auth-nombre">Nombre Completo del Estudiante</label>
           <input type="text" id="auth-nombre" autocomplete="name" placeholder="Ej. Daniel Bracamonte" />
         </div>
 
         <div class="form-group">
-          <label for="auth-email">Correo Electrónico Universitario / Personal</label>
-          <input type="email" id="auth-email" required autocomplete="email" placeholder="estudiante@universidad.edu.pe" />
+          <label for="auth-email">Correo Electrónico</label>
+          <input type="email" id="auth-email" autocomplete="email" placeholder="estudiante@universidad.edu.pe" />
         </div>
 
         <div class="form-group">
           <label for="auth-password">Contraseña</label>
-          <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres" />
+          <input type="password" id="auth-password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" />
         </div>
 
         <div id="auth-error" class="alert-box error hidden"></div>
 
-        <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-block">
+        <button type="button" id="btn-auth-submit" class="btn btn-primary btn-block">
           Ingresar a UniPlan
         </button>
-      </form>
+      </div>
 
       <div class="auth-footer-info">
-        <p>🔒 Tus tareas y alertas se guardan automáticamente dentro de tu cuenta registrada, sin necesidad de exportar archivos.</p>
+        <p>🔒 Tus cursos, tareas y alertas se guardan automáticamente dentro de tu cuenta registrada, sin depender de archivos exportables.</p>
       </div>
     </div>
   </section>
-  <!-- APLICACIÓN PRINCIPAL -->
-  <div id="app-screen" class="app-container hidden">
-    <!-- HEADER -->
+
+  <!-- ==================== 2. PLATAFORMA PRINCIPAL ==================== -->
+  <div id="app-screen" class="hidden">
     <header class="main-header">
       <div class="header-content">
         <div class="header-brand">
@@ -67,44 +61,40 @@
         </div>
 
         <div class="header-actions">
-          <button type="button" class="btn btn-outline-light btn-sm" onclick="activarNotificacionesPush()" title="Activar notificaciones Push">
+          <button type="button" id="btn-push" class="btn btn-outline-light btn-sm">
             🔔 <span id="estado-push-texto">Activar Push</span>
           </button>
-          <button type="button" class="btn btn-outline-light btn-sm" onclick="abrirModalConfig()" title="Configurar Correo y Google Calendar">
-            ⚙️ Integraciones
+          <button type="button" id="btn-cursos-top" class="btn btn-outline-light btn-sm">
+            📚 Cursos del Ciclo
+          </button>
+          <button type="button" id="btn-config-top" class="btn btn-outline-light btn-sm">
+            ⚙️ Correo / Calendar
           </button>
           <div class="user-pill">
             <span>👤 <strong id="user-display-name">Estudiante</strong></span>
             <small id="user-display-email" class="user-email-tag"></small>
           </div>
-          <button type="button" class="btn btn-danger-soft btn-sm" onclick="cerrarSesion()">
-            Salir
-          </button>
+          <button type="button" id="btn-logout" class="btn btn-danger-soft btn-sm">Salir</button>
         </div>
       </div>
     </header>
 
-    <!-- NAVEGACIÓN DE VISTAS -->
     <nav class="sub-nav">
       <div class="sub-nav-inner">
-        <button class="nav-pill active" data-view="dashboard" onclick="cambiarVista('dashboard', this)">
-          📋 Panel y Tareas
-        </button>
-        <button class="nav-pill" data-view="calendario" onclick="cambiarVista('calendario', this)">
-          📅 Calendario Académico
-        </button>
-        <button class="nav-pill" data-view="alertas" onclick="cambiarVista('alertas', this)">
-          📧 Centro de Alertas y Push <span id="badge-alertas" class="badge-count">0</span>
+        <button type="button" class="nav-pill active" data-view="dashboard">📋 Panel y Tareas</button>
+        <button type="button" class="nav-pill" data-view="calendario">📅 Calendario Académico</button>
+        <button type="button" class="nav-pill" data-view="alertas">
+          📧 Alertas Push y Correo <span id="badge-alertas" class="badge-count">0</span>
         </button>
       </div>
     </nav>
 
     <main class="main-content">
-      <!-- RESUMEN ACADÉMICO (MÉTRICAS EN TIEMPO REAL) -->
-      <section class="card summary-card">
+      <!-- RESUMEN ACADÉMICO -->
+      <section class="card">
         <div class="section-header-row">
           <h2>📊 Resumen Académico</h2>
-          <span id="sync-status" class="sync-badge">● Cuenta Sincronizada</span>
+          <span class="sync-badge">● Sincronizado en tu cuenta</span>
         </div>
 
         <div class="stats-grid">
@@ -139,28 +129,30 @@
 
       <!-- VISTA 1: PANEL Y GESTIÓN DE TAREAS -->
       <div id="vista-dashboard" class="dashboard-grid">
-        <!-- FORMULARIO REGISTRAR TAREA -->
-        <section class="card form-card">
+        <section class="card">
           <h2>➕ Registrar Nueva Tarea</h2>
-          <form id="task-form" onsubmit="registrarNuevaTareaUI(event)">
+          <div>
             <div class="form-group">
               <label for="tarea-titulo">Título de la Tarea / Evaluación *</label>
-              <input type="text" id="tarea-titulo" required placeholder="Ej. Informe Final de Algoritmos" />
+              <input type="text" id="tarea-titulo" placeholder="Ej. Informe Final de Algoritmos" />
             </div>
 
             <div class="form-group">
-              <label for="tarea-curso">Curso / Asignatura *</label>
-              <input type="text" id="tarea-curso" required placeholder="Ej. Algoritmos y Programación" />
+              <div class="label-with-action">
+                <label for="tarea-curso">Curso del Ciclo *</label>
+                <button type="button" id="btn-editar-cursos" class="link-btn">✏️ Editar cursos</button>
+              </div>
+              <select id="tarea-curso"></select>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="tarea-fecha">Fecha de Entrega *</label>
-                <input type="date" id="tarea-fecha" required />
+                <input type="date" id="tarea-fecha" />
               </div>
               <div class="form-group">
                 <label for="tarea-hora">Hora Límite *</label>
-                <input type="time" id="tarea-hora" value="23:59" required />
+                <input type="time" id="tarea-hora" value="23:59" />
               </div>
             </div>
 
@@ -175,48 +167,46 @@
 
             <div class="form-group">
               <label for="tarea-descripcion">Descripción / Notas (Opcional)</label>
-              <textarea id="tarea-descripcion" rows="2" placeholder="Detalles, enlace de aula virtual o requisitos..."></textarea>
+              <textarea id="tarea-descripcion" rows="2" placeholder="Detalles o requisitos de entrega..."></textarea>
             </div>
 
             <div class="checkbox-group">
               <label class="checkbox-label">
-                <input type="checkbox" id="tarea-sync-gcal" checked />
-                <span>Abrir evento en <strong>Google Calendar</strong> al guardar</span>
+                <input type="checkbox" id="tarea-sync-gcal" />
+                <span>Agendar automáticamente en <strong>Google Calendar</strong></span>
               </label>
               <label class="checkbox-label">
                 <input type="checkbox" id="tarea-notificar-correo" checked />
-                <span>Programar alerta push y recordatorio a mi correo</span>
+                <span>Enviar alerta Push y notificación al correo registrado</span>
               </label>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">
+            <button type="button" id="btn-guardar-tarea" class="btn btn-primary btn-block">
               Guardar en Mi Cuenta
             </button>
-          </form>
+          </div>
         </section>
 
-        <!-- LISTADO Y FILTROS DE TAREAS -->
-        <section class="card tasks-card">
-          <div class="tasks-header">
-            <h2>📚 Mis Tareas Académicas</h2>
+        <section class="card">
+          <h2>📚 Mis Tareas Académicas</h2>
 
-            <div class="filters-bar">
-              <input type="text" id="filtro-busqueda" placeholder="🔍 Buscar tarea o curso..." oninput="renderizarTareas()" />
-
-              <select id="filtro-prioridad" onchange="renderizarTareas()">
-                <option value="TODAS">Todas las Prioridades</option>
-                <option value="Alta">Prioridad Alta</option>
-                <option value="Media">Prioridad Media</option>
-                <option value="Baja">Prioridad Baja</option>
-              </select>
-
-              <select id="filtro-estado" onchange="renderizarTareas()">
-                <option value="TODOS">Todos los Estados</option>
-                <option value="PENDIENTE">Solo Pendientes</option>
-                <option value="COMPLETADA">Solo Completadas</option>
-                <option value="VENCIDA">Solo Vencidas</option>
-              </select>
-            </div>
+          <div class="filters-bar">
+            <input type="text" id="filtro-busqueda" placeholder="🔍 Buscar tarea..." />
+            <select id="filtro-curso">
+              <option value="TODOS">Todos los Cursos</option>
+            </select>
+            <select id="filtro-prioridad">
+              <option value="TODAS">Todas las Prioridades</option>
+              <option value="Alta">Prioridad Alta</option>
+              <option value="Media">Prioridad Media</option>
+              <option value="Baja">Prioridad Baja</option>
+            </select>
+            <select id="filtro-estado">
+              <option value="TODOS">Todos los Estados</option>
+              <option value="PENDIENTE">Solo Pendientes</option>
+              <option value="COMPLETADA">Solo Completadas</option>
+              <option value="VENCIDA">Solo Vencidas</option>
+            </select>
           </div>
 
           <div id="lista-tareas-contenedor" class="tasks-list">
@@ -225,77 +215,95 @@
         </section>
       </div>
 
-      <!-- VISTA 2: CALENDARIO ACADÉMICO INTERACTIVO -->
+      <!-- VISTA 2: CALENDARIO ACADÉMICO -->
       <section id="vista-calendario" class="card hidden">
         <div class="calendar-header">
           <div>
             <h2>📅 Calendario Académico Mensual</h2>
-            <p class="muted-text">Visualiza tus entregas y sincroniza cualquier actividad con Google Calendar.</p>
+            <p class="muted-text">Haz clic en cualquier actividad del calendario para abrirla en Google Calendar.</p>
           </div>
           <div class="calendar-controls">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="cambiarMesCalendario(-1)">◀ Anterior</button>
+            <button type="button" id="cal-prev" class="btn btn-secondary btn-sm">◀ Anterior</button>
             <strong id="cal-mes-titulo" class="cal-month-label">Mes Año</strong>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="cambiarMesCalendario(1)">Siguiente ▶</button>
+            <button type="button" id="cal-next" class="btn btn-secondary btn-sm">Siguiente ▶</button>
           </div>
         </div>
         <div id="calendario-grid" class="calendar-grid"></div>
       </section>
 
-      <!-- VISTA 3: CENTRO DE NOTIFICACIONES PUSH Y CORREO ELECTRÓNICO -->
+      <!-- VISTA 3: ALERTAS PUSH Y CORREO -->
       <section id="vista-alertas" class="card hidden">
         <div class="section-header-row">
           <div>
             <h2>📧 Notificaciones Push y Alertas al Correo</h2>
             <p class="muted-text">
-              Los recordatorios se envían automáticamente a <strong id="alerta-correo-destino">tu correo registrado</strong> y mediante notificaciones Push del navegador.
+              Las alertas se dirigen a <strong id="alerta-correo-destino">tu correo registrado</strong> y al navegador.
             </p>
           </div>
-          <div class="alert-actions-top">
-            <button type="button" class="btn btn-primary btn-sm" onclick="enviarResumenCorreoAhora()">
-              ✉️ Enviar Resumen a mi Correo Ahora
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-enviar-resumen" class="btn btn-primary btn-sm">
+              ✉️ Enviar Resumen a mi Correo
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="verificarAlertasAhora()">
+            <button type="button" id="btn-comprobar-alertas" class="btn btn-secondary btn-sm">
               🔄 Comprobar Vencimientos
             </button>
           </div>
         </div>
-
-        <div id="historial-alertas-contenedor" class="alerts-feed">
-          <p class="empty-state">Aún no se han generado alertas en esta sesión.</p>
-        </div>
+        <div id="historial-alertas-contenedor" class="alerts-feed"></div>
       </section>
     </main>
 
     <footer class="main-footer">
-      <p>© 2026 UniPlan - Organizador Académico Universitario | Datos sincronizados en cuenta personal</p>
+      <p>© 2026 UniPlan - Organizador Académico Universitario</p>
     </footer>
   </div>
 
-  <!-- MODAL EDITAR TAREA -->
+  <!-- MODAL: GESTIONAR CURSOS DEL CICLO -->
+  <div id="modal-cursos" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>📚 Cursos de Mi Ciclo</h2>
+        <button type="button" class="btn-close" id="cerrar-modal-cursos">✕</button>
+      </div>
+      <p class="muted-text" style="margin-bottom:12px;">
+        Personaliza los cursos que llevas este ciclo. Se actualizarán en el desplegable de tareas.
+      </p>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="nuevo-curso-input" placeholder="Ej. Estructura de Datos" />
+        <button type="button" id="btn-agregar-curso" class="btn btn-primary">Agregar</button>
+      </div>
+      <div id="lista-cursos-modal" class="courses-chips-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="listo-modal-cursos">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR TAREA -->
   <div id="modal-editar" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
         <h2>✏️ Editar Tarea</h2>
-        <button type="button" class="btn-close" onclick="cerrarModalEditar()">✕</button>
+        <button type="button" class="btn-close" id="cerrar-modal-editar">✕</button>
       </div>
-      <form id="edit-form" onsubmit="guardarEdicionTarea(event)">
+      <div>
         <input type="hidden" id="edit-id" />
         <div class="form-group">
           <label for="edit-titulo">Título</label>
-          <input type="text" id="edit-titulo" required />
+          <input type="text" id="edit-titulo" />
         </div>
         <div class="form-group">
-          <label for="edit-curso">Curso</label>
-          <input type="text" id="edit-curso" required />
+          <label for="edit-curso">Curso del Ciclo</label>
+          <select id="edit-curso"></select>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label for="edit-fecha">Fecha</label>
-            <input type="date" id="edit-fecha" required />
+            <input type="date" id="edit-fecha" />
           </div>
           <div class="form-group">
             <label for="edit-hora">Hora</label>
-            <input type="time" id="edit-hora" required />
+            <input type="time" id="edit-hora" />
           </div>
         </div>
         <div class="form-group">
@@ -311,58 +319,55 @@
           <textarea id="edit-descripcion" rows="2"></textarea>
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" onclick="cerrarModalEditar()">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+          <button type="button" class="btn btn-secondary" id="cancelar-modal-editar">Cancelar</button>
+          <button type="button" id="btn-guardar-edicion" class="btn btn-primary">Guardar Cambios</button>
         </div>
-      </form>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL INTEGRACIONES (EMAILJS + GOOGLE CALENDAR) -->
+  <!-- MODAL: CONFIGURACIÓN CORREO (EMAILJS) Y RECORDATORIOS -->
   <div id="modal-config" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>⚙️ Configurar Alertas por Correo y Google Calendar</h2>
-        <button type="button" class="btn-close" onclick="cerrarModalConfig()">✕</button>
+        <h2>⚙️ Configurar Alertas al Correo</h2>
+        <button type="button" class="btn-close" id="cerrar-modal-config">✕</button>
       </div>
-      <form onsubmit="guardarConfigIntegraciones(event)">
-        <p class="muted-text" style="margin-bottom: 12px;">
-          El envío a Google Calendar funciona directamente mediante enlace inteligente. Si deseas envío SMTP real silencioso a tu bandeja de entrada desde GitHub Pages, puedes ingresar tus claves gratuitas de <strong>EmailJS</strong> (opcional):
-        </p>
-        <div class="form-group">
-          <label for="cfg-anticipo">Anticipación de alerta Push / Correo (horas antes)</label>
-          <select id="cfg-anticipo">
-            <option value="24">24 horas antes del vencimiento</option>
-            <option value="48">48 horas antes del vencimiento</option>
-            <option value="12">12 horas antes del vencimiento</option>
-            <option value="2">2 horas antes del vencimiento</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="cfg-emailjs-service">EmailJS Service ID (Opcional)</label>
-          <input type="text" id="cfg-emailjs-service" placeholder="service_xxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label for="cfg-emailjs-template">EmailJS Template ID (Opcional)</label>
-          <input type="text" id="cfg-emailjs-template" placeholder="template_xxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label for="cfg-emailjs-pubkey">EmailJS Public Key (Opcional)</label>
-          <input type="text" id="cfg-emailjs-pubkey" placeholder="user_xxxxxxxxxxxx" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" onclick="cerrarModalConfig()">Cerrar</button>
-          <button type="submit" class="btn btn-primary">Guardar Preferencias</button>
-        </div>
-      </form>
+      <p class="muted-text" style="margin-bottom:12px;">
+        Configura con cuántas horas de anticipación recibirás alertas Push. Si tienes cuenta gratuita en <strong>EmailJS</strong>, puedes vincularla para envío SMTP directo a tu correo:
+      </p>
+      <div class="form-group">
+        <label for="cfg-anticipo">Anticipación de recordatorio (horas antes)</label>
+        <select id="cfg-anticipo">
+          <option value="24">24 horas antes</option>
+          <option value="48">48 horas antes</option>
+          <option value="12">12 horas antes</option>
+          <option value="2">2 horas antes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cfg-emailjs-service">EmailJS Service ID (Opcional)</label>
+        <input type="text" id="cfg-emailjs-service" placeholder="service_xxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="cfg-emailjs-template">EmailJS Template ID (Opcional)</label>
+        <input type="text" id="cfg-emailjs-template" placeholder="template_xxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="cfg-emailjs-pubkey">EmailJS Public Key (Opcional)</label>
+        <input type="text" id="cfg-emailjs-pubkey" placeholder="user_xxxxxxxxxxxx" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelar-modal-config">Cerrar</button>
+        <button type="button" id="btn-guardar-config" class="btn btn-primary">Guardar Configuración</button>
+      </div>
     </div>
   </div>
 
-  <!-- TOAST FLOTANTE -->
   <div id="toast-container" class="toast-container"></div>
 
-  <!-- SDK opcional de EmailJS para correos directos desde el navegador -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="app.js?v=4"></script>
+  <!-- SDK EmailJS cargado de forma asíncrona para nunca bloquear el inicio -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" async></script>
+  <script src="app.js?v=6.0"></script>
 </body>
 </html>
